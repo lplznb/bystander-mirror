@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">路人镜</string>
+
+    <string name="mode_others">他人视角</string>
+    <string name="mode_mirror">镜像</string>
+
+    <string name="hint_distance">伸直手臂，或把手机支起来退后看\n左右已翻转 · 长按画面切镜像 · 长按快门延时拍</string>
+
+    <string name="settings_glyph">⋯</string>
+    <string name="a11y_photo">照片</string>
+    <string name="a11y_settings">设置</string>
+
+    <string name="perm_title">需要相机</string>
+    <string name="perm_body">只用前置摄像头看你自己。不联网、不上传、不存相册。</string>
+    <string name="perm_button">允许使用相机</string>
+    <string name="perm_denied">没有相机权限，看不到画面。\n如果是永久拒绝，请到系统设置里打开。</string>
+
+    <string name="settings_title">设置</string>
+    <string name="settings_crop_title">数字裁切</string>
+    <string name="settings_crop_note">裁切只收窄取景，不改变透视。手臂距离造成的近大远小，只能靠把手机拿远来改善。</string>
+    <string name="crop_1_0">1.0×</string>
+    <string name="crop_1_3">1.3×</string>
+    <string name="crop_1_6">1.6×</string>
+    <string name="settings_hint_on">距离提示：开</string>
+    <string name="settings_hint_off">距离提示：关</string>
+    <string name="settings_about">设计理念</string>
+    <string name="settings_close">关闭</string>
+
+    <string name="timer_off">定时</string>
+    <string name="timer_5">5s</string>
+    <string name="timer_10">10s</string>
+
+    <string name="about_title">路人镜 · 设计理念</string>
+    <string name="about_subtitle">一个去掉镜像的前置摄像头</string>
+
+    <string name="about_body">一 · 镜像\n\n前置摄像头默认左右翻转，跟照镜子一样。这个 App 不翻，显示的是别人看你的方向。\n\n二 · 修饰\n\n降噪、锐化、电子防抖、色彩效果、光学防抖，五个开关全关。\n\n判断标准：改了只是好看一点、不是准一点，就不改。\n\n三 · 不放大\n\n全屏看图没接缩放手势。能放大就会开始挑毛病，那就不是照镜子了。\n\n四 · 1.5 米\n\n60 厘米拍到的图里没有 1.5 米的几何信息，补不出来。要补只能先猜一张三维的脸，侧脸、眼镜、刘海一出现就崩。\n\n想更接近就把手机放远。60 厘米处鼻子被放大的程度，大概是 1.5 米处的两倍半。\n\n五 · 关不掉的\n\n华为、荣耀在 ISP 和固件里做的肤色优化，位置在 Camera2 下面，应用碰不到。所以不承诺 100% 原始，只承诺应用能控制的部分一个没加。\n\n补光没做。补了光就不是这个房间里的你。\n\n自动曝光留着，关掉就全黑或者偏色。\n\n六 · 怎么用\n\n支起来退到 1.5 米，长按快门等倒计时。\n\n调位置时按住画面切回镜像，松手看真实那一面。我自己试的时候老挪反，才加的这个。\n\n七 · 没做的\n\n不联网、不写相册、不评分、不上传。照片只在这次会话里，退出就没。</string>
+    <string name="about_ok">知道了</string>
+</resources>

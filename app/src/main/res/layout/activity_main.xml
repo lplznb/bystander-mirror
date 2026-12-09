@@ -1,0 +1,389 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/black">
+
+    <!-- 画面整体上移：靠"缩短 PreviewView 的布局高度"实现，不用 translationY。
+         因为 viewPort 绑的是布局区域，translationY 只挪显示不挪取景，会让成片与预览错位。 -->
+    <androidx.camera.view.PreviewView
+        android:id="@+id/preview"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginBottom="150dp" />
+
+    <!-- 拒权面板 -->
+    <LinearLayout
+        android:id="@+id/permPanel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="32dp"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:letterSpacing="0.04"
+            android:text="@string/perm_title"
+            android:textColor="#FFFFFFFF"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/permBody"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center"
+            android:lineSpacingExtra="5dp"
+            android:text="@string/perm_body"
+            android:textColor="#8AFFFFFF"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/permBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:layout_marginTop="28dp"
+            android:background="@drawable/ghost_button"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:paddingLeft="28dp"
+            android:paddingRight="28dp"
+            android:text="@string/perm_button"
+            android:textColor="#FFFFFFFF"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <!-- 右上：视角状态 + 设置，放进同一个横向容器 → 垂直基线由容器保证，不会再错位 -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="8dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/modeLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:letterSpacing="0.08"
+            android:paddingLeft="12dp"
+            android:paddingRight="14dp"
+            android:text="@string/mode_others"
+            android:textColor="#B3FFFFFF"
+            android:textSize="11sp" />
+
+        <ImageView
+            android:id="@+id/settingsBtn"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:clickable="true"
+            android:contentDescription="@string/a11y_settings"
+            android:focusable="true"
+            android:scaleType="center"
+            android:src="@drawable/ic_more_dots"
+            android:tint="#B3FFFFFF" />
+    </LinearLayout>
+
+    <!-- 距离提示：画面外顶部黑区 -->
+    <TextView
+        android:id="@+id/hintLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="84dp"
+        android:alpha="0"
+        android:gravity="center"
+        android:lineSpacingExtra="3dp"
+        android:paddingLeft="28dp"
+        android:paddingRight="28dp"
+        android:text="@string/hint_distance"
+        android:textColor="#99FFFFFF"
+        android:textSize="11sp" />
+
+    <!-- ── 底部控制区 ───────────────────────────────── -->
+
+    <!-- 倍率：纯文字，无框，选中亮白未选 35% -->
+    <LinearLayout
+        android:id="@+id/cropInline"
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="160dp"
+        android:gravity="center"
+        android:orientation="horizontal" />
+
+    <!-- 缩略图：竖图 3:4，横向可滑，不堆叠 -->
+    <HorizontalScrollView
+        android:id="@+id/stripScroll"
+        android:layout_width="126dp"
+        android:layout_height="55dp"
+        android:layout_gravity="bottom|start"
+        android:layout_marginStart="16dp"
+        android:layout_marginBottom="92dp"
+        android:clipToPadding="false"
+        android:overScrollMode="never"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:id="@+id/strip"
+            android:layout_width="wrap_content"
+            android:layout_height="51dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal" />
+    </HorizontalScrollView>
+
+    <!-- 快门 -->
+    <View
+        android:id="@+id/shutter"
+        android:layout_width="58dp"
+        android:layout_height="58dp"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="94dp"
+        android:background="@drawable/shutter_ring"
+        android:clickable="true"
+        android:focusable="true" />
+
+    <!-- 定时：点击循环 关 → 5s → 10s -->
+    <TextView
+        android:id="@+id/timerBtn"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="99dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:letterSpacing="0.04"
+        android:text="@string/timer_off"
+        android:textColor="#FFFFFFFF"
+        android:textSize="12sp" />
+
+    <!-- 延时拍摄倒计时 -->
+    <TextView
+        android:id="@+id/countdownLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:textColor="#F2FFFFFF"
+        android:textSize="64sp"
+        android:visibility="gone" />
+
+    <!-- 全屏看照片：无缩放，左右滑切换，单击退出 -->
+    <FrameLayout
+        android:id="@+id/viewer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#FF000000"
+        android:clickable="true"
+        android:visibility="gone">
+
+        <ImageView
+            android:id="@+id/fullImage"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@string/a11y_photo"
+            android:scaleType="fitCenter" />
+
+        <TextView
+            android:id="@+id/viewerIndex"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|center_horizontal"
+            android:layout_marginBottom="40dp"
+            android:textColor="#80FFFFFF"
+            android:textSize="11sp" />
+
+        <TextView
+            android:id="@+id/viewerClose"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="top|end"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="8dp"
+            android:clickable="true"
+            android:gravity="center"
+            android:padding="12dp"
+            android:text="×"
+            android:textColor="#B3FFFFFF"
+            android:textSize="22sp" />
+    </FrameLayout>
+
+    <!-- 设置面板 -->
+    <FrameLayout
+        android:id="@+id/settingsScrim"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#E6000000"
+        android:clickable="true"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/settingsCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:clickable="true"
+            android:background="#FF0E0E0E"
+            android:orientation="vertical"
+            android:paddingLeft="26dp"
+            android:paddingTop="24dp"
+            android:paddingRight="26dp"
+            android:paddingBottom="20dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:letterSpacing="0.1"
+                android:text="@string/settings_title"
+                android:textColor="#FFFFFFFF"
+                android:textSize="13sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:text="@string/settings_crop_title"
+                android:textColor="#8AFFFFFF"
+                android:textSize="12sp" />
+
+            <LinearLayout
+                android:id="@+id/cropRow"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="6dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:lineSpacingExtra="4dp"
+                android:text="@string/settings_crop_note"
+                android:textColor="#59FFFFFF"
+                android:textSize="10.5sp" />
+
+            <TextView
+                android:id="@+id/hintToggle"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="14dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:text="@string/settings_hint_on"
+                android:textColor="#CCFFFFFF"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/aboutBtn"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:text="@string/settings_about"
+                android:textColor="#CCFFFFFF"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/closeBtn"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="6dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="end|center_vertical"
+                android:text="@string/settings_close"
+                android:textColor="#8AFFFFFF"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- 设计理念面板：自定义卡片，不用系统 AlertDialog（那个太丑且不可控） -->
+    <FrameLayout
+        android:id="@+id/aboutScrim"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#E6000000"
+        android:clickable="true"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/aboutCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:background="#FF0E0E0E"
+            android:clickable="true"
+            android:orientation="vertical"
+            android:paddingLeft="26dp"
+            android:paddingTop="26dp"
+            android:paddingRight="26dp"
+            android:paddingBottom="10dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:includeFontPadding="false"
+                android:letterSpacing="0.04"
+                android:text="@string/about_title"
+                android:textColor="#FFFFFFFF"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:includeFontPadding="false"
+                android:text="@string/about_subtitle"
+                android:textColor="#59FFFFFF"
+                android:textSize="11sp" />
+
+            <ScrollView
+                android:id="@+id/aboutScroll"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:overScrollMode="never"
+                android:scrollbars="none">
+
+                <TextView
+                    android:id="@+id/aboutBody"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:lineSpacingExtra="7dp"
+                    android:text="@string/about_body"
+                    android:textColor="#B8FFFFFF"
+                    android:textSize="13sp" />
+            </ScrollView>
+
+            <TextView
+                android:id="@+id/aboutClose"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="6dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="end|center_vertical"
+                android:text="@string/about_ok"
+                android:textColor="#8AFFFFFF"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </FrameLayout>
+
+</FrameLayout>

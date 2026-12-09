@@ -1,0 +1,30 @@
+# Gradle
+.gradle/
+build/
+app/build/
+captures/
+.externalNativeBuild/
+.cxx/
+local.properties
+
+# IDE
+.idea/
+*.iml
+*.hprof
+
+# Kotlin
+.kotlin/
+
+# 构建产物（APK 走 Release 分发，不进版本库）
+dist/*.apk
+*.apk
+*.aab
+
+# 验证/调试临时物
+_verify/
+_*.py
+_shots/
+
+# 系统
+.DS_Store
+Thumbs.db
